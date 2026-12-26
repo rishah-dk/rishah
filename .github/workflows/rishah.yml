@@ -1,0 +1,161 @@
+# Ét sted for alle Rishahs pakker.
+#
+# Ved hver ændring køres de 14 prøver i alle seks sprog mod den falske Rishah.
+# Når der laves en udgivelse med et versionsmærke som v1.0.0, udgives alle
+# pakker af sig selv – men kun hvis alle prøver består, og versionen i hver
+# pakke passer med mærket:
+#   npm (js), PyPI (python), nuget.org (dotnet)
+#   Go – mærket go/v1.0.0 laves af sig selv
+#   Packagist (php) og JitPack (java) læser selv mærket fra GitHub
+name: Rishah
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  proever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "11"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          extensions: curl, json
+      - name: Start den falske Rishah
+        run: |
+          python3 proeve/server.py 8091 &
+          sleep 1
+      - name: PHP
+        run: php php/tests/proever.php
+      - name: JavaScript
+        working-directory: js
+        run: npm ci && npm test
+      - name: Python
+        working-directory: python
+        run: PYTHONPATH=src python -m unittest -v tests/test_klient.py
+      - name: .NET
+        run: dotnet run --project dotnet/tests/Proever
+      - name: Go
+        working-directory: go
+        run: go vet ./... && go test -v ./...
+      - name: Java
+        working-directory: java
+        run: |
+          mvn -B -q package
+          javac -d /tmp/p -cp target/classes src/test/java/dk/rishah/Proever.java
+          java -cp target/classes:/tmp/p dk.rishah.Proever
+      - name: Versionen skal passe med mærket
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          fejl=0
+          tjek() { [ "$2" = "$v" ] || { echo "$1 har version $2, mærket er $GITHUB_REF_NAME"; fejl=1; }; }
+          tjek js "$(node -p "require('./js/package.json').version")"
+          tjek python "$(python -c "import tomllib;print(tomllib.load(open('python/pyproject.toml','rb'))['project']['version'])")"
+          tjek dotnet "$(grep -oP '(?<=<Version>)[^<]+' dotnet/src/Rishah/Rishah.csproj)"
+          tjek java "$(grep -m1 -oP '(?<=<version>)[^<]+' java/pom.xml)"
+          tjek go "$(grep -oP '(?<=const Version = ")[^"]+' go/rishah.go)"
+          tjek php "$(grep -oP "(?<=const VERSION = ')[^']+" php/src/Client.php)"
+          exit $fejl
+
+  npm:
+    needs: proever
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - run: npm ci && npm run build
+      # Første gang bruges nøglen NPM_TOKEN (pakken findes ikke endnu på npm).
+      # Når trusted publishing er sat op på npmjs.com, slettes nøglen, og der udgives uden.
+      - run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  pypi:
+    needs: proever
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byg
+        working-directory: python
+        run: python -m pip install --upgrade build && python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
+
+  nuget:
+    needs: proever
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet pack dotnet/src/Rishah/Rishah.csproj -c Release -o pakke
+      - name: Hent midlertidig nøgle fra nuget.org
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: rishah
+      - run: dotnet nuget push "pakke/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
+
+  go:
+    needs: proever
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lav Go-mærket go/vX.Y.Z
+        run: |
+          git tag "go/${GITHUB_REF_NAME}" "${GITHUB_SHA}"
+          git push origin "go/${GITHUB_REF_NAME}"
+      - name: Bed Go's proxy hente den nye version
+        run: curl -fsS "https://proxy.golang.org/github.com/rishah-dk/rishah/go/@v/${GITHUB_REF_NAME}.info"
