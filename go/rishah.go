@@ -32,7 +32,7 @@ import (
 )
 
 // Version er pakkens version.
-const Version = "1.0.0"
+const Version = "1.0.1"
 
 // StandardAdresse er adressen på Rishah.
 const StandardAdresse = "https://rishah.dk"
