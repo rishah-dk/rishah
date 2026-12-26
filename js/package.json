@@ -1,6 +1,6 @@
 {
   "name": "rishah",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem.",
   "keywords": [
     "e-faktura",
