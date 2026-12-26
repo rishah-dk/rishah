@@ -50,6 +50,7 @@ def send_json(h, status, data, ekstra=None):
     krop = json.dumps(data, ensure_ascii=False).encode()
     h.send_response(status)
     h.send_header("Content-Type", "application/json; charset=utf-8")
+    h.send_header("Connection", "close")
     for k, v in (ekstra or {}).items():
         h.send_header(k, v)
     h.send_header("Content-Length", str(len(krop)))
