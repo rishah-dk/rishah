@@ -25,7 +25,7 @@
     ],
     "support": {
         "email": "support@rishah.dk",
-        "docs": "https://rishah.dk/platform/api-vejledning.php"
+        "docs": "https://rishah.dk/udviklere.php"
     },
     "require": {
         "php": ">=8.1",

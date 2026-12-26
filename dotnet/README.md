@@ -54,7 +54,7 @@ catch (RishahException e) when (e.Fejlkode == "dublet")
 | `VirksomhedAsync(id)` | Én af jeres virksomheder. |
 | `VirksomhedLukAsync(id, tilladelseOphoert = false)` | Luk en virksomhed. |
 | `WebhookAsync(url)` | Adressen, Rishah giver besked til. Tom tekst slår det fra. |
-| `KaldAsync(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/platform/api-vejledning.php). |
+| `KaldAsync(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/udviklere.php). |
 
 Svarene er `JsonElement`. `format` er `"original"`, `"peppol"` eller `"oioubl"`. `siden` er et tidspunkt som `"2026-12-01T00:00:00+01:00"` og giver kun de nye. Alle kald, der handler om fakturaer, tager også `virksomhed:`, og alle tager en `CancellationToken`.
 

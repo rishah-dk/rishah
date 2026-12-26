@@ -57,7 +57,7 @@ try {
 | `virksomhed($id)` | Én af jeres virksomheder. |
 | `virksomhedLuk($id, $tilladelseOphoert = false)` | Luk en virksomhed. |
 | `webhook($url)` | Adressen, Rishah giver besked til. `''` slår det fra. |
-| `kald($handling, $felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/platform/api-vejledning.php). |
+| `kald($handling, $felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/udviklere.php). |
 
 `$format` er `'original'`, `'peppol'` eller `'oioubl'`. `$siden` er et tidspunkt som `'2026-12-01T00:00:00+01:00'` og giver kun de nye.
 

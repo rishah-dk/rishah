@@ -15,7 +15,7 @@
  * Nøglen hører hjemme på serveren. Send den aldrig ud til en browser eller en app.
  */
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.0.2';
 export const STANDARD_ADRESSE = 'https://rishah.dk';
 export const STI = '/platform/api/v1.php';
 

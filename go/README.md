@@ -64,7 +64,7 @@ default:
 | `Virksomhed(ctx, id)` | Én af jeres virksomheder. |
 | `VirksomhedLuk(ctx, id, tilladelseOphoert)` | Luk en virksomhed. |
 | `Webhook(ctx, url)` | Adressen, Rishah giver besked til. Tom tekst slår det fra. |
-| `Kald(ctx, handling, felter, virksomhed)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/platform/api-vejledning.php). |
+| `Kald(ctx, handling, felter, virksomhed)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/udviklere.php). |
 
 Svarene er `map[string]any`. Tom tekst betyder «ikke givet»: `virksomhed` `""` er jeres egen konto, og `format` `""` er jeres standard (ellers `"original"`, `"peppol"` eller `"oioubl"`). `siden` er et tidspunkt som `"2026-12-01T00:00:00+01:00"` og giver kun de nye. Klienten må deles mellem goroutiner.
 
