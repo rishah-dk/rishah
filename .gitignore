@@ -1,0 +1,13 @@
+node_modules/
+js/dist/
+*.tgz
+__pycache__/
+*.egg-info/
+python/dist/
+python/build/
+bin/
+obj/
+*.nupkg
+java/target/
+vendor/
+composer.lock
