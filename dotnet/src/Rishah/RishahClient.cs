@@ -30,7 +30,7 @@ public sealed record Bilag(string Filnavn, byte[] Indhold);
 /// </summary>
 public sealed class RishahClient : IDisposable
 {
-    public const string Version = "1.0.1";
+    public const string Version = "1.0.2";
     public const string StandardAdresse = "https://rishah.dk";
     public const string Sti = "/platform/api/v1.php";
 

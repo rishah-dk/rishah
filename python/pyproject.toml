@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rishah"
-version = "1.0.1"
+version = "1.0.2"
 description = "Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem."
 readme = "README.md"
 license = "MIT"
@@ -22,7 +22,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://rishah.dk"
-Documentation = "https://rishah.dk/platform/api-vejledning.php"
+Documentation = "https://rishah.dk/udviklere.php"
 Source = "https://github.com/rishah-dk/rishah/tree/main/python"
 
 [tool.setuptools.packages.find]

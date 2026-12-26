@@ -30,7 +30,7 @@ final class Client
 {
     public const STANDARD_ADRESSE = 'https://rishah.dk';
     public const STI = '/platform/api/v1.php';
-    public const VERSION = '1.0.1';
+    public const VERSION = '1.0.2';
 
     /** Koderne til svar på en modtaget faktura (Peppol Invoice Response). */
     public const SVARKODER = ['AB', 'IP', 'UQ', 'CA', 'RE', 'AP', 'PD'];

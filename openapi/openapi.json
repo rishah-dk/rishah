@@ -3,7 +3,7 @@
  "info": {
   "title": "Rishah API",
   "version": "1.0",
-  "description": "Send og modtag e-fakturaer gennem Rishah (NemHandel og Peppol). Alle kald er POST til samme adresse med JSON; «handling» siger, hvad der skal gøres. Svaret har altid «ok»; ved fejl er «fejl» en fast kode og «besked» en forklaring på jeres kontos sprog. Vejledning: https://rishah.dk/platform/api-vejledning.php",
+  "description": "Send og modtag e-fakturaer gennem Rishah (NemHandel og Peppol). Alle kald er POST til samme adresse med JSON; «handling» siger, hvad der skal gøres. Svaret har altid «ok»; ved fejl er «fejl» en fast kode og «besked» en forklaring på jeres kontos sprog. Vejledning: https://rishah.dk/udviklere.php",
   "contact": {
    "email": "support@rishah.dk"
   },

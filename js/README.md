@@ -52,7 +52,7 @@ try {
 | `virksomhed(id)` | Én af jeres virksomheder. |
 | `virksomhedLuk(id, tilladelseOphoert = false)` | Luk en virksomhed. |
 | `webhook(url)` | Adressen, Rishah giver besked til. Tom tekst slår det fra. |
-| `kald(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/platform/api-vejledning.php). |
+| `kald(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/udviklere.php). |
 
 Alle metoder returnerer et `Promise`. `format` er `'original'`, `'peppol'` eller `'oioubl'`. `siden` er et tidspunkt som `'2026-12-01T00:00:00+01:00'` og giver kun de nye.
 

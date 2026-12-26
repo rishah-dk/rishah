@@ -33,7 +33,7 @@ import java.util.Map;
  */
 public final class Rishah {
     /** Pakkens version. */
-    public static final String VERSION = "1.0.1";
+    public static final String VERSION = "1.0.2";
     /** Adressen på Rishah. */
     public static final String STANDARD_ADRESSE = "https://rishah.dk";
     /** API'ets sti på adressen. */

@@ -68,7 +68,7 @@ try {
 | `virksomhed(id)` | Én af jeres virksomheder. |
 | `virksomhedLuk(id, tilladelseOphoert)` | Luk en virksomhed. |
 | `webhook(url)` | Adressen, Rishah giver besked til. Tom tekst slår det fra. |
-| `kald(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/platform/api-vejledning.php). |
+| `kald(handling, felter)` | Ethvert andet kald i [API-vejledningen](https://rishah.dk/udviklere.php). |
 
 Svarene er `Map<String, Object>` (tal som `Long`, lister som `List`). De fleste metoder har også en kort udgave uden de sidste argumenter. `format` er `"original"`, `"peppol"` eller `"oioubl"`. `siden` er et tidspunkt som `"2026-12-01T00:00:00+01:00"` og giver kun de nye. Klienten må deles mellem tråde.
 

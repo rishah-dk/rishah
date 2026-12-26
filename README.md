@@ -13,7 +13,7 @@ Slå modtageren op, send fakturaen, følg leveringen, hent modtagne fakturaer, s
 | Go | `go get github.com/rishah-dk/rishah/go` | [go](go) |
 | Java | `com.github.rishah-dk:rishah` (JitPack) | [java](java) |
 
-Beskrivelsen af hele API'et i OpenAPI 3.1 ligger i [openapi](openapi). Vejledningen står på [rishah.dk/platform/api-vejledning.php](https://rishah.dk/platform/api-vejledning.php).
+Beskrivelsen af hele API'et i OpenAPI 3.1 ligger i [openapi](openapi). Vejledningen står på [rishah.dk/udviklere.php](https://rishah.dk/udviklere.php).
 
 Alle pakker har ingen afhængigheder, sender kun nøglen over https, følger aldrig omdirigeringer og viser aldrig nøglen i fejltekster. De kører de samme 14 prøver mod den samme falske Rishah i [proeve/server.py](proeve/server.py).
 

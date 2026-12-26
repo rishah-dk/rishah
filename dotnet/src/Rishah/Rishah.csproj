@@ -10,7 +10,7 @@
     <NoWarn>CS1591</NoWarn>
 
     <PackageId>Rishah</PackageId>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>Rishah ApS</Authors>
     <Company>Rishah ApS</Company>
     <Description>Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem. Ingen afhængigheder.</Description>

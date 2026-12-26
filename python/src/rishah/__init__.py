@@ -27,7 +27,7 @@ from urllib.parse import urlsplit
 __all__ = ["Client", "RishahFejl", "tjek_signatur", "VERSION", "STANDARD_ADRESSE",
            "SVARKODER", "SVARGRUNDE", "OPRET_FELTER"]
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 STANDARD_ADRESSE = "https://rishah.dk"
 STI = "/platform/api/v1.php"
 
