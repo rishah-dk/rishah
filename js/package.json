@@ -1,0 +1,52 @@
+{
+  "name": "rishah",
+  "version": "1.0.0",
+  "description": "Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem.",
+  "keywords": [
+    "e-faktura",
+    "efaktura",
+    "peppol",
+    "nemhandel",
+    "oioubl",
+    "ean",
+    "e-invoice",
+    "einvoicing",
+    "peppol-bis",
+    "invoice"
+  ],
+  "homepage": "https://rishah.dk",
+  "bugs": {
+    "email": "support@rishah.dk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rishah-dk/rishah.git",
+    "directory": "js"
+  },
+  "license": "MIT",
+  "author": "Rishah ApS <support@rishah.dk>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

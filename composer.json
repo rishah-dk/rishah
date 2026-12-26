@@ -1,0 +1,47 @@
+{
+    "name": "rishah/rishah",
+    "description": "PHP-klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "e-faktura",
+        "efaktura",
+        "peppol",
+        "nemhandel",
+        "oioubl",
+        "ean",
+        "e-invoice",
+        "einvoicing",
+        "peppol-bis",
+        "invoice"
+    ],
+    "homepage": "https://rishah.dk",
+    "authors": [
+        {
+            "name": "Rishah ApS",
+            "email": "support@rishah.dk",
+            "homepage": "https://rishah.dk"
+        }
+    ],
+    "support": {
+        "email": "support@rishah.dk",
+        "docs": "https://rishah.dk/platform/api-vejledning.php"
+    },
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rishah\\": "php/src/"
+        }
+    },
+    "scripts": {
+        "test": "php php/tests/proever.php"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "readme": "php/README.md"
+}

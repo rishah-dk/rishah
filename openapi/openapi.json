@@ -1,0 +1,1124 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Rishah API",
+  "version": "1.0",
+  "description": "Send og modtag e-fakturaer gennem Rishah (NemHandel og Peppol). Alle kald er POST til samme adresse med JSON; «handling» siger, hvad der skal gøres. Svaret har altid «ok»; ved fejl er «fejl» en fast kode og «besked» en forklaring på jeres kontos sprog. Vejledning: https://rishah.dk/platform/api-vejledning.php",
+  "contact": {
+   "email": "support@rishah.dk"
+  },
+  "summary": "Send og modtag e-fakturaer gennem NemHandel og Peppol.",
+  "license": {
+   "name": "Brug efter Rishahs betingelser",
+   "url": "https://rishah.dk/betingelser.php"
+  }
+ },
+ "servers": [
+  {
+   "url": "https://rishah.dk/platform/api",
+   "description": "Rishah"
+  }
+ ],
+ "security": [
+  {
+   "noegle": []
+  }
+ ],
+ "paths": {
+  "/v1.php": {
+   "post": {
+    "operationId": "kald",
+    "summary": "Ét kald til API'et",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/test"
+         },
+         {
+          "$ref": "#/components/schemas/send"
+         },
+         {
+          "$ref": "#/components/schemas/status"
+         },
+         {
+          "$ref": "#/components/schemas/hent"
+         },
+         {
+          "$ref": "#/components/schemas/sendte"
+         },
+         {
+          "$ref": "#/components/schemas/modtagne"
+         },
+         {
+          "$ref": "#/components/schemas/modtaget"
+         },
+         {
+          "$ref": "#/components/schemas/svar"
+         },
+         {
+          "$ref": "#/components/schemas/laes"
+         },
+         {
+          "$ref": "#/components/schemas/send_pdf"
+         },
+         {
+          "$ref": "#/components/schemas/webhook"
+         },
+         {
+          "$ref": "#/components/schemas/modtag_ordrer"
+         },
+         {
+          "$ref": "#/components/schemas/ordrer"
+         },
+         {
+          "$ref": "#/components/schemas/ordre"
+         },
+         {
+          "$ref": "#/components/schemas/send_dokument"
+         },
+         {
+          "$ref": "#/components/schemas/opslag"
+         },
+         {
+          "$ref": "#/components/schemas/format"
+         },
+         {
+          "$ref": "#/components/schemas/virksomhed_opret"
+         },
+         {
+          "$ref": "#/components/schemas/virksomheder"
+         },
+         {
+          "$ref": "#/components/schemas/virksomhed"
+         },
+         {
+          "$ref": "#/components/schemas/virksomhed_luk"
+         },
+         {
+          "$ref": "#/components/schemas/vilkaar"
+         },
+         {
+          "$ref": "#/components/schemas/indstillinger"
+         }
+        ],
+        "discriminator": {
+         "propertyName": "handling"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Gennemført",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Svar"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "Oprettet eller sendt",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Svar"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Forkert forespørgsel",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Nøglen mangler eller er forkert",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Pakken eller saldoen er brugt",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Ikke tilladt",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Ikke fundet",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "405": {
+      "description": "Kun POST",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Findes allerede",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "410": {
+      "description": "Ældre end opbevaringen",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "For stor",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Kan ikke bruges",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Pause efter forkerte nøgler",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Fejl hos os",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Prøv igen om lidt",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Fejl"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "noegle": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "API-nøglen fra Indstillinger → API (rsh_…)."
+   }
+  },
+  "schemas": {
+   "test": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "test"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Prøv nøglen. Svarer med virksomhedens navn og nummer."
+   },
+   "send": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "send"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "xml": {
+      "type": "string",
+      "description": "E-fakturaen som XML (Peppol BIS 3 eller OIOUBL)."
+     },
+     "xml_base64": {
+      "type": "string",
+      "description": "I stedet for «xml»: filen base64-kodet.",
+      "contentEncoding": "base64"
+     },
+     "bilag": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "properties": {
+        "filnavn": {
+         "type": "string"
+        },
+        "fil_base64": {
+         "type": "string",
+         "contentEncoding": "base64"
+        }
+       },
+       "required": [
+        "filnavn",
+        "fil_base64"
+       ]
+      },
+      "description": "Bilag, fx fakturaen som PDF. Lægges ind i e-fakturaen før afsendelse. PDF, PNG, JPG, CSV, XLSX, ODS; højst 5 MB pr. fil og 10 MB i alt."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Send en faktura eller kreditnota. Filen må være Peppol BIS 3 eller OIOUBL 2.01/2.02; Rishah sender den i det format, modtageren kan tage imod."
+   },
+   "status": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "status"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "Status for en sendt faktura."
+   },
+   "hent": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "hent"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "id": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "original",
+       "peppol",
+       "oioubl"
+      ],
+      "description": "Formatet på «xml» i svaret. «original» = som dokumentet kom. Standard: det, I har valgt med handlingen «format»."
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "En sendt faktura med fil, PDF og betalingsoplysninger."
+   },
+   "sendte": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "sendte"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50
+     },
+     "siden": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Kun dokumenter efter dette tidspunkt."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "De sendte fakturaer, nyeste først."
+   },
+   "modtagne": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "modtagne"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50
+     },
+     "siden": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Kun dokumenter efter dette tidspunkt."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "De modtagne fakturaer, nyeste først. «format» i hvert element siger, hvordan fakturaen kom (peppol eller oioubl)."
+   },
+   "modtaget": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "modtaget"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "id": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "original",
+       "peppol",
+       "oioubl"
+      ],
+      "description": "Formatet på «xml» i svaret. «original» = som dokumentet kom. Standard: det, I har valgt med handlingen «format»."
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "En modtaget faktura med fil og PDF."
+   },
+   "svar": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "svar"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "id": {
+      "type": "string"
+     },
+     "kode": {
+      "type": "string",
+      "enum": [
+       "AB",
+       "IP",
+       "UQ",
+       "CA",
+       "RE",
+       "AP",
+       "PD"
+      ]
+     },
+     "grund": {
+      "type": "string",
+      "enum": [
+       "REF",
+       "LEG",
+       "REC",
+       "QUA",
+       "DEL",
+       "PRI",
+       "QTY",
+       "ITM",
+       "PAY",
+       "UNR",
+       "FIN",
+       "OTH"
+      ]
+     },
+     "tekst": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "handling",
+     "id",
+     "kode"
+    ],
+    "description": "Svar leverandøren på en modtaget faktura (Peppol Invoice Response eller OIOUBL ApplicationResponse)."
+   },
+   "laes": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "laes"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "filnavn": {
+      "type": "string"
+     },
+     "fil_base64": {
+      "type": "string",
+      "contentEncoding": "base64"
+     },
+     "rolle": {
+      "type": "string",
+      "enum": [
+       "afsender",
+       "modtager"
+      ]
+     }
+    },
+    "required": [
+     "handling",
+     "fil_base64"
+    ],
+    "description": "Læs en PDF-, Word- eller Excel-faktura om til fakturaoplysninger. Intet sendes."
+   },
+   "send_pdf": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "send_pdf"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender for (underkonto). Udelades for jeres egen konto."
+     },
+     "filnavn": {
+      "type": "string",
+      "description": "Filens navn med endelse: .pdf, .jpg, .png, .docx eller .xlsx"
+     },
+     "fil_base64": {
+      "type": "string",
+      "contentEncoding": "base64"
+     }
+    },
+    "required": [
+     "handling",
+     "filnavn",
+     "fil_base64"
+    ],
+    "description": "Send en PDF-faktura (som Rishah Link gør): den læses og sendes, når I har slået «Send fakturaen direkte, når alt passer» til, og intet er i tvivl – ellers bliver den en kladde på rishah.dk (status «kladde»). Svar: status «sendt», «venter» eller «kladde», nummer, modtager og besked."
+   },
+   "webhook": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "webhook"
+      ]
+     },
+     "url": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "handling",
+     "url"
+    ],
+    "description": "Adressen, vi giver besked til. \"\" slår det fra."
+   },
+   "modtag_ordrer": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "modtag_ordrer"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "til": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "handling",
+     "til"
+    ],
+    "description": "Modtag også ordrer og andre handelsdokumenter."
+   },
+   "ordrer": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "ordrer"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50
+     },
+     "siden": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Kun dokumenter efter dette tidspunkt."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Ordrer og andre handelsdokumenter, nyeste først."
+   },
+   "ordre": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "ordre"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "Ét handelsdokument med fil."
+   },
+   "send_dokument": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "send_dokument"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "xml": {
+      "type": "string"
+     },
+     "xml_base64": {
+      "type": "string",
+      "contentEncoding": "base64"
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Send en ordre, ordrebekræftelse, følgeseddel, kontoudtog m.m. (Peppol BIS eller OIOUBL)."
+   },
+   "opslag": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "opslag"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "land": {
+      "type": "string",
+      "examples": [
+       "DK"
+      ]
+     },
+     "nummer": {
+      "type": "string",
+      "description": "CVR-, EAN-, moms- eller organisationsnummer."
+     }
+    },
+    "required": [
+     "handling",
+     "nummer"
+    ],
+    "description": "Kan modtageren tage imod e-fakturaer – i Peppol og/eller NemHandel?"
+   },
+   "format": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "format"
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "original",
+       "peppol",
+       "oioubl"
+      ],
+      "description": "Formatet på «xml» i svaret. «original» = som dokumentet kom. Standard: det, I har valgt med handlingen «format»."
+     }
+    },
+    "required": [
+     "handling",
+     "format"
+    ],
+    "description": "Formatet på dokumenter for alle kald (kan ændres i det enkelte kald med «format»)."
+   },
+   "virksomhed_opret": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "virksomhed_opret"
+      ]
+     },
+     "land": {
+      "type": "string",
+      "enum": [
+       "DK",
+       "SE",
+       "NO",
+       "DE",
+       "BE",
+       "CH"
+      ]
+     },
+     "nummer": {
+      "type": "string"
+     },
+     "navn": {
+      "type": "string"
+     },
+     "adresse": {
+      "type": "string"
+     },
+     "postnr": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "telefon": {
+      "type": "string"
+     },
+     "ean": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "description": "Danske EAN-numre (13 cifre), virksomheden også modtager på."
+     },
+     "ekstern_id": {
+      "type": "string"
+     },
+     "fuldmagt_givet_af": {
+      "type": "string",
+      "description": "Personen hos virksomheden, der har givet jer lov."
+     }
+    },
+    "required": [
+     "handling",
+     "land",
+     "nummer"
+    ],
+    "description": "Enterprise: opret en virksomhed, I sender og modtager for (kræver godkendt partneraftale)."
+   },
+   "virksomheder": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "virksomheder"
+      ]
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100
+     },
+     "fra": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Jeres virksomheder, nyeste først."
+   },
+   "virksomhed": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "virksomhed"
+      ]
+     },
+     "id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "Én af jeres virksomheder."
+   },
+   "virksomhed_luk": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "virksomhed_luk"
+      ]
+     },
+     "id": {
+      "type": "string"
+     },
+     "tilladelse_ophoert": {
+      "type": "boolean",
+      "description": "Virksomhedens tilladelse er ophørt: luk med det samme."
+     }
+    },
+    "required": [
+     "handling",
+     "id"
+    ],
+    "description": "Enterprise: luk en virksomhed 30 dage efter udgangen af måneden – eller med det samme med «tilladelse_ophoert», når virksomhedens tilladelse er ophørt (så har I ikke længere adgang, og numrene meldes fra netværkene med det samme)."
+   },
+   "vilkaar": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "vilkaar"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Hvor betingelserne og databehandleraftalen står: gældende version, om den er godkendt, hvornår den skal være godkendt, og hvem der godkender. Selve godkendelsen sker på rishah.dk af en administrator – ikke gennem API'et."
+   },
+   "indstillinger": {
+    "type": "object",
+    "properties": {
+     "handling": {
+      "type": "string",
+      "enum": [
+       "indstillinger"
+      ]
+     },
+     "virksomhed": {
+      "type": "string",
+      "description": "Id på en virksomhed, I sender og modtager for (underkonto). Udelades for jeres egen konto."
+     },
+     "indst": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Kun det, der skal ændres, fx {\"fastnote\":{\"tekst\":\"…\",\"til\":true}}. Nøgler: snavn, sadr, spost, sby, smail, stlf, betaling, betbet, betbet_egne, modtag, sfastval, notif, videresend, fastnote."
+     }
+    },
+    "required": [
+     "handling"
+    ],
+    "description": "Læs indstillingerne (uden «indst») eller ændr dem (med «indst»). Samme regler som Indstillinger på rishah.dk."
+   },
+   "Svar": {
+    "type": "object",
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "enum": [
+       true
+      ]
+     }
+    },
+    "required": [
+     "ok"
+    ],
+    "additionalProperties": true
+   },
+   "Fejl": {
+    "type": "object",
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "enum": [
+       false
+      ]
+     },
+     "fejl": {
+      "type": "string",
+      "enum": [
+       "mangler_noegle",
+       "ugyldig_noegle",
+       "tilbagekaldt",
+       "pause",
+       "konto_laast",
+       "ingen_api_adgang",
+       "kun_post",
+       "ugyldig_json",
+       "ukendt_handling",
+       "mangler_fil",
+       "ugyldig_fil",
+       "forkert_afsender",
+       "dublet",
+       "kan_ikke_sende",
+       "ikke_fundet",
+       "kan_ikke_levere",
+       "udloebet",
+       "kan_ikke_laese",
+       "kan_ikke_svare",
+       "ugyldig_url",
+       "ugyldigt_format",
+       "mangler_nummer",
+       "ugyldigt_nummer",
+       "ingen_partneradgang",
+       "partneraftale_mangler",
+       "ugyldig_virksomhed",
+       "cvr_utilgaengelig",
+       "har_egen_konto",
+       "findes_hos_andre",
+       "virksomhed_lukket",
+       "ukendt_virksomhed",
+       "virksomhed_ikke_klar",
+       "aftale_mangler",
+       "kun_egen_konto",
+       "godkendes_paa_rishah",
+       "ugyldig_indstilling",
+       "for_stor",
+       "intern_fejl"
+      ]
+     },
+     "besked": {
+      "type": "string"
+     },
+     "sekunder": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Kun ved «pause» (429): så mange sekunder skal der ventes, før nøglen kan bruges igen."
+     },
+     "id": {
+      "type": "string",
+      "description": "Kun ved «dublet» (409): id på den faktura, der allerede er sendt med samme nummer."
+     },
+     "anmodet": {
+      "type": "boolean",
+      "description": "Kun ved virksomhed_opret: der er sendt en anmodning til virksomheden."
+     },
+     "vilkaar_varsel": {
+      "type": "object",
+      "description": "Sendes med, når en ny version af betingelserne venter. En administrator godkender den på rishah.dk."
+     }
+    },
+    "required": [
+     "ok",
+     "fejl",
+     "besked"
+    ]
+   }
+  }
+ },
+ "webhooks": {
+  "haendelse": {
+   "post": {
+    "summary": "Besked fra Rishah til jeres webhook-adresse",
+    "description": "Rishah sender POST med JSON, når der er modtaget et dokument, når en levering ændrer status, når en modtager svarer, og når der kommer en ordre. Tjek headeren «X-Rishah-Signatur: sha256=<hex>» – HMAC-SHA256 af hele indholdet med den hemmelighed, I fik, da webhooken blev sat. Svar med 2xx.",
+    "parameters": [
+     {
+      "name": "X-Rishah-Signatur",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "^sha256=[0-9a-f]{64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "haendelse",
+         "data",
+         "tid"
+        ],
+        "properties": {
+         "haendelse": {
+          "type": "string",
+          "enum": [
+           "modtaget",
+           "levering",
+           "svar",
+           "ordre",
+           "vilkaar"
+          ]
+         },
+         "data": {
+          "type": "object"
+         },
+         "tid": {
+          "type": "string",
+          "format": "date-time"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Modtaget"
+     }
+    }
+   }
+  }
+ }
+}

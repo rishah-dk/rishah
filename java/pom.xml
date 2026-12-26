@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.github.rishah-dk</groupId>
+  <artifactId>rishah</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+
+  <name>rishah</name>
+  <description>Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem. Ingen afhængigheder.</description>
+  <url>https://rishah.dk</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Rishah ApS</name>
+      <email>support@rishah.dk</email>
+      <organization>Rishah ApS</organization>
+      <organizationUrl>https://rishah.dk</organizationUrl>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/rishah-dk/rishah.git</connection>
+    <developerConnection>scm:git:https://github.com/rishah-dk/rishah.git</developerConnection>
+    <url>https://github.com/rishah-dk/rishah</url>
+  </scm>
+
+  <properties>
+    <maven.compiler.release>11</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Prøverne kører mod en prøveserver og startes med dk.rishah.Proever, ikke af Maven. -->
+    <maven.test.skip>true</maven.test.skip>
+  </properties>
+
+  <build>
+    <plugins>
+      <!-- Fast version: ældre Maven bruger ellers en compiler, der ikke kender release. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>11</release>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

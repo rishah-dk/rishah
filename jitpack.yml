@@ -1,0 +1,6 @@
+# JitPack bygger Java-pakken fra mappen java, når nogen beder om et versionsmærke som v1.0.0.
+# Koordinaterne bliver com.github.rishah-dk:rishah:v1.0.0.
+jdk:
+  - openjdk11
+install:
+  - cd java && mvn -B -q install -DskipTests

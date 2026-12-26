@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CS1591</NoWarn>
+
+    <PackageId>Rishah</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Rishah ApS</Authors>
+    <Company>Rishah ApS</Company>
+    <Description>Klient til Rishah: send og modtag e-fakturaer gennem NemHandel og Peppol fra jeres eget regnskabs- eller fakturasystem. Ingen afhængigheder.</Description>
+    <PackageTags>e-faktura;efaktura;peppol;nemhandel;oioubl;ean;e-invoice;einvoicing;peppol-bis;invoice</PackageTags>
+    <PackageProjectUrl>https://rishah.dk</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/rishah-dk/rishah</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
